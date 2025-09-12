@@ -50,8 +50,8 @@ public class DAO {
 		try {  
 			Statement st = conexao.createStatement();
 			st.executeUpdate("INSERT INTO atleta (nome, posicao, idade, perna) "
-					       + "VALUES ("+atleta.getNome()+ ", '" + atleta.getPosicao() + "', '"  
-					       + atleta.getIdade() + "', '" + atleta.getPerna() + "');");
+					       + "VALUES ('"+atleta.getNome()+ "', '" + atleta.getPosicao() + "', "  
+					       + atleta.getIdade() + ", '" + atleta.getPerna() + "');");
 			st.close();
 			status = true;
 		} catch (SQLException u) {  
@@ -64,11 +64,11 @@ public class DAO {
 		boolean status = false;
 		try {  
 			Statement st = conexao.createStatement();
-			String sql = "UPDATE atleta SET posicao = '" + usuario.getPosicao() + "', idade = '"  
-				       + usuario.getPerna() + "', perna = '" + usuario.getPerna() + "'"
-					   + " WHERE codigo = " + usuario.getCodigo();
+			String sql = "UPDATE atleta SET posicao = '" + atleta.getPosicao() + "', idade = "  
+				       + atleta.getIdade() + ", perna = '" + atleta.getPerna() + "'"
+					   + " WHERE nome = '" + atleta.getNome() + "'";
 			st.executeUpdate(sql);
-			st.close();                                                                             //PAREI AQUI
+			st.close();                                                                            
 			status = true;
 		} catch (SQLException u) {  
 			throw new RuntimeException(u);
@@ -76,11 +76,11 @@ public class DAO {
 		return status;
 	}
 	
-	public boolean excluirUsuario(int codigo) {
+	public boolean excluirAtleta(String nome) {
 		boolean status = false;
 		try {  
 			Statement st = conexao.createStatement();
-			st.executeUpdate("DELETE FROM usuario WHERE codigo = " + codigo);
+			st.executeUpdate("DELETE FROM atleta WHERE nome = '" + nome + "'");
 			st.close();
 			status = true;
 		} catch (SQLException u) {  
@@ -90,50 +90,50 @@ public class DAO {
 	}
 	
 	
-	public Usuario[] getUsuarios() {
-		Usuario[] usuarios = null;
+	public Atleta[] getAtleta() {
+		Atleta[] atletas = null;
 		
 		try {
 			Statement st = conexao.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE,ResultSet.CONCUR_READ_ONLY);
-			ResultSet rs = st.executeQuery("SELECT * FROM usuario");		
+			ResultSet rs = st.executeQuery("SELECT * FROM atleta");		
 	         if(rs.next()){
 	             rs.last();
-	             usuarios = new Usuario[rs.getRow()];
+	             atletas = new Atleta[rs.getRow()];
 	             rs.beforeFirst();
 
 	             for(int i = 0; rs.next(); i++) {
-	                usuarios[i] = new Usuario(rs.getInt("codigo"), rs.getString("login"), 
-	                		                  rs.getString("senha"), rs.getString("sexo").charAt(0));
+	                atletas[i] = new Atleta(rs.getString("nome"), rs.getString("posicao"), 
+	                		                  rs.getInt("idade"), rs.getString("perna").charAt(0));
 	             }
 	          }
 	          st.close();
 		} catch (Exception e) {
 			System.err.println(e.getMessage());
 		}
-		return usuarios;
+		return atletas;
 	}
 
 	
-	public Usuario[] getUsuariosMasculinos() {
-		Usuario[] usuarios = null;
+	public Atleta[] getAtletasDestros() {
+		Atleta[] atletas = null;
 		
 		try {
 			Statement st = conexao.createStatement(ResultSet.TYPE_SCROLL_INSENSITIVE,ResultSet.CONCUR_READ_ONLY);
-			ResultSet rs = st.executeQuery("SELECT * FROM usuario WHERE usuario.sexo LIKE 'M'");		
+			ResultSet rs = st.executeQuery("SELECT * FROM atletas WHERE atleta.perna LIKE 'D'");		
 	         if(rs.next()){
 	             rs.last();
-	             usuarios = new Usuario[rs.getRow()];
+	             atletas = new Atleta[rs.getRow()];
 	             rs.beforeFirst();
 
 	             for(int i = 0; rs.next(); i++) {
-		                usuarios[i] = new Usuario(rs.getInt("codigo"), rs.getString("login"), 
-                         		                  rs.getString("senha"), rs.getString("sexo").charAt(0));
+		                atletas[i] = new Atleta(rs.getString("nome"), rs.getString("posicao"), 
+                         		                  rs.getInt("idade"), rs.getString("perna").charAt(0));
 	             }
 	          }
 	          st.close();
 		} catch (Exception e) {
 			System.err.println(e.getMessage());
 		}
-		return usuarios;
+		return atletas;
 	}
 }

@@ -53,6 +53,6 @@ public class Atleta {
 
 	@Override
 	public String toString() {
-		return "Usuario [nome=" + nome + ", posicao=" + posicao + ", idade=" + idade + ", perna=" + perna + "]";
+		return "Atleta [Nome: " + nome + ", Posição: " + posicao + ", Idade: " + idade + ", Perna: " + perna + "]";
 	}	
 }
